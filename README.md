@@ -8,10 +8,11 @@
 
 **[vllm-project/vllm](https://github.com/vllm-project/vllm)**
 
-- [#57343](https://github.com/vllm-project/vllm/pull/57343): Made the KV load path follow the actual copy size instead of the page size, cutting CPU prefix-hit TTFT from 88 to 46 ms. In review.
-- [#57569](https://github.com/vllm-project/vllm/pull/57569): Added an opt-in calibration that sets the DMA/Triton load cutoff per GPU instead of using constants tuned on one H100. Stacked on #57343, in review.
+- [#57343](https://github.com/vllm-project/vllm/pull/57343) → [#66510](https://github.com/vllm-project/vllm/pull/66510): Made the KV load path follow the actual copy size instead of the page size, cutting CPU prefix-hit TTFT from 88 to 46 ms. Approved.
+- [#57569](https://github.com/vllm-project/vllm/pull/57569) → [#66511](https://github.com/vllm-project/vllm/pull/66511): Added an opt-in calibration that sets the DMA/Triton load cutoff per GPU instead of using constants tuned on one H100. In review.
+- [#70741](https://github.com/vllm-project/vllm/pull/70741): Capped the CPU→GPU load copies in flight so a long prefix restore no longer blocks the worker, cutting decode time lost per stream from 130 to 39 ms. In review.
 - [#59999](https://github.com/vllm-project/vllm/pull/59999): Found a mismatch between the LHBNC KV layout and the FlashInfer attention backend, and prevented the startup crash it caused. Merged.
-- [#60005](https://github.com/vllm-project/vllm/pull/60005): Found the same layout silently corrupting CPU KV offload, and blocked it at startup. In review.
+- [#60005](https://github.com/vllm-project/vllm/pull/60005): Found the same layout silently corrupting CPU KV offload, and blocked it at startup. Superseded by LHBNC support in [#69883](https://github.com/vllm-project/vllm/pull/69883).
 
   
 **[vllm-project/vllm-metal](https://github.com/vllm-project/vllm-metal)** (vLLM on Apple Silicon)
@@ -30,10 +31,10 @@
   
 ### In review
 
-- vllm-project/vllm: KV offload load path ([#57343](https://github.com/vllm-project/vllm/pull/57343), [#57569](https://github.com/vllm-project/vllm/pull/57569)), KV tensor shape bugfix ([#59999](https://github.com/vllm-project/vllm/pull/59999), [#60005](https://github.com/vllm-project/vllm/pull/60005))
-- vllm-project/vllm-omni: GR00T-N1.7 request-level batching ([#6568](https://github.com/vllm-project/vllm-omni/pull/6568)) and compile setup for the action head ([#6450](https://github.com/vllm-project/vllm-omni/pull/6450))
+- vllm-project/vllm: KV offload load path ([#66510](https://github.com/vllm-project/vllm/pull/66510), [#66511](https://github.com/vllm-project/vllm/pull/66511)), CPU KV restore stalls ([#70741](https://github.com/vllm-project/vllm/pull/70741))
 
 [![MASCOTS 2026](https://img.shields.io/badge/IEEE%20MASCOTS%202026-accepted%20(23%25)-2ea44f)](https://mascots26.iitis.pl/)
+[![vLLM #66510](https://img.shields.io/github/pulls/detail/state/vllm-project/vllm/66510)](https://github.com/vllm-project/vllm/pull/66510)
 [![vLLM #59999](https://img.shields.io/github/pulls/detail/state/vllm-project/vllm/59999)](https://github.com/vllm-project/vllm/pull/59999)
 [![vLLM-metal #747](https://img.shields.io/github/pulls/detail/state/vllm-project/vllm-metal/747)](https://github.com/vllm-project/vllm-metal/pull/747)
 [![vLLM-metal #529](https://img.shields.io/github/pulls/detail/state/vllm-project/vllm-metal/529)](https://github.com/vllm-project/vllm-metal/pull/529)
