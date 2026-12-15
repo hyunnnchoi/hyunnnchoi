@@ -10,6 +10,7 @@
 
 - [#57343](https://github.com/vllm-project/vllm/pull/57343) → [#66510](https://github.com/vllm-project/vllm/pull/66510): Made the KV load path follow the actual copy size instead of the page size, cutting CPU prefix-hit TTFT from 88 to 46 ms. Approved.
 - [#57569](https://github.com/vllm-project/vllm/pull/57569) → [#66511](https://github.com/vllm-project/vllm/pull/66511): Added an opt-in calibration that sets the DMA/Triton load cutoff per GPU instead of using constants tuned on one H100. In review.
+- [#70193](https://github.com/vllm-project/vllm/issues/70193): Traced the engine stalls during a long CPU KV restore to two causes, the worker blocking in `cuMemcpyBatchAsync` and the next step's inputs queuing behind the restore copies, and showed in Nsight that fixing either alone only moves the stall to the other. Fixing both cuts decode time lost per stream from 273 to 39 ms.
 - [#70741](https://github.com/vllm-project/vllm/pull/70741): Capped the CPU→GPU load copies in flight so a long prefix restore no longer blocks the worker, cutting decode time lost per stream from 130 to 39 ms. In review.
 - [#59999](https://github.com/vllm-project/vllm/pull/59999): Found a mismatch between the LHBNC KV layout and the FlashInfer attention backend, and prevented the startup crash it caused. Merged.
 - [#60005](https://github.com/vllm-project/vllm/pull/60005): Found the same layout silently corrupting CPU KV offload, and blocked it at startup. Superseded by LHBNC support in [#69883](https://github.com/vllm-project/vllm/pull/69883).
