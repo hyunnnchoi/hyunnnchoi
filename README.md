@@ -2,6 +2,8 @@
 
 ### Publications
 
+**Reducing KV Cache Restoration Stalls in LLM Serving**, **[arXiv preprint](https://arxiv.org/abs/2612.29939)** (Dec 2026), first author. A KV cache restoration system that keeps CPU-to-GPU KV loads from stalling inference. [[paper](https://arxiv.org/pdf/2612.29939)]
+
 **Accurate Simulation of Distributed Training Jobs with Network Contention Modeling**, **[IEEE MASCOTS 2026](https://mascots26.iitis.pl/)** (Genova, Italy, Oct 2026, acceptance rate 23%), co-first author. A GPU cluster simulator for distributed training jobs under dynamic network contention. [[paper](https://arxiv.org/pdf/2609.23278)] [[code](https://github.com/OSSS-KU/MoSim)]
 
 ### Open source
